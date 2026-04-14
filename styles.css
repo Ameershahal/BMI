@@ -1,0 +1,246 @@
+:root {
+  --bg: oklch(0.97 0.01 250);
+  --surface: oklch(0.995 0.004 250);
+  --text: oklch(0.26 0.03 250);
+  --muted: oklch(0.52 0.03 250);
+  --line: oklch(0.88 0.01 250);
+  --brand: oklch(0.56 0.14 250);
+  --brand-strong: oklch(0.48 0.16 250);
+  --ok: oklch(0.66 0.14 145);
+  --warn: oklch(0.7 0.16 80);
+  --danger: oklch(0.62 0.2 25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  background: radial-gradient(
+      circle at 12% 10%,
+      oklch(0.95 0.05 248) 0%,
+      transparent 35%
+    ),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.hero {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 2rem;
+}
+
+.hero__badge {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brand-strong);
+}
+
+.hero h1 {
+  font-family: "Spectral", serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 1.2rem + 2.8vw, 3.7rem);
+  max-width: 18ch;
+  line-height: 1.1;
+  margin: 1rem 0 0.6rem;
+}
+
+.hero p {
+  max-width: 60ch;
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.hero__proof {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.8rem;
+}
+
+.hero__proof div {
+  background: color-mix(in oklch, var(--surface), var(--brand) 4%);
+  border: 1px solid color-mix(in oklch, var(--line), var(--brand) 20%);
+  border-radius: 1rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.hero__proof strong {
+  font-size: 1.2rem;
+}
+
+.hero__proof span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: clamp(1.1rem, 1rem + 1vw, 2rem);
+  box-shadow: 0 10px 25px oklch(0.17 0.05 250 / 0.06);
+}
+
+.form-card h2,
+.result-card h2 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.section-intro {
+  color: var(--muted);
+  margin: 0.6rem 0 1.2rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.72rem 0.8rem;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: color-mix(in oklch, var(--surface), var(--brand) 2%);
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid color-mix(in oklch, var(--brand), white 35%);
+  border-color: color-mix(in oklch, var(--brand), white 55%);
+}
+
+.btn {
+  margin-top: 0.2rem;
+  grid-column: 1 / -1;
+  border: 0;
+  border-radius: 0.9rem;
+  padding: 0.88rem 1rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: oklch(0.99 0.01 250);
+  background: linear-gradient(
+    140deg,
+    var(--brand-strong),
+    color-mix(in oklch, var(--brand), black 18%)
+  );
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.result-card p {
+  margin: 0.55rem 0;
+  color: var(--muted);
+}
+
+.diet-plan {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.meal {
+  border: 1px solid color-mix(in oklch, var(--line), var(--brand) 17%);
+  background: color-mix(in oklch, var(--surface), var(--brand) 4%);
+  border-radius: 0.95rem;
+  padding: 0.9rem;
+}
+
+.meal h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.meal p {
+  margin: 0.42rem 0 0;
+  color: var(--text);
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-left: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.chip--healthy {
+  color: color-mix(in oklch, var(--ok), black 30%);
+  background: color-mix(in oklch, var(--ok), white 84%);
+}
+
+.chip--warn {
+  color: color-mix(in oklch, var(--warn), black 35%);
+  background: color-mix(in oklch, var(--warn), white 84%);
+}
+
+.chip--danger {
+  color: color-mix(in oklch, var(--danger), black 30%);
+  background: color-mix(in oklch, var(--danger), white 84%);
+}
+
+.disclaimer {
+  margin-top: 1rem;
+  font-size: 0.84rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  text-align: center;
+  padding: 0 1rem 2.2rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 2.2rem;
+  }
+
+  .hero__proof {
+    grid-template-columns: 1fr;
+  }
+}
